@@ -10,22 +10,27 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.0/ref/settings/
 """
 
+import os
+import stripe
+
 from pathlib import Path
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-6pw1fv3j_5ztmll$*z4y1i$@hzcjq1q8ja^src@)c%hmle&_nw'
+SECRET_KEY = os.getenv('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["127.0.0.1"]
 
 
 # Application definition
@@ -37,6 +42,14 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    'rest_framework',
+
+    'home.apps.HomeConfig',
+    'orders.apps.OrdersConfig',
+    'items.apps.ItemsConfig',
+    'discount_and_tax.apps.DiscountAndTaxConfig',
+    'user_worck.apps.UserWorckConfig',
 ]
 
 MIDDLEWARE = [
@@ -74,10 +87,41 @@ WSGI_APPLICATION = 'test_project_Richat.wsgi.application'
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
 DATABASES = {
+    # for spid test app
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
         'NAME': BASE_DIR / 'db.sqlite3',
-    }
+    },
+
+    # for connect to postgres in local
+
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.postgresql',
+    #     'NAME': os.getenv("DB_NAME"),
+    #     'USER': os.getenv("DB_USER"),
+    #     'PASSWORD': os.getenv("DB_PASSWORD"),
+    #     'HOST': os.getenv("DB_HOST"),
+    #     'PORT': os.getenv("DB_PORT"),
+    #     'CONN_MAX_AGE': 600,
+    #     'OPTIONS': {
+    #         'connect_timeout': 5,
+    #     },
+    # }
+
+    # for connect in docker
+
+    # 'default': {
+    #     'ENGINE': 'django.db.backends.postgresql',
+    #     'NAME': os.getenv("DB_NAME_POSTGRES"),
+    #     'USER': os.getenv("DB_USER_NAME_DOKER"),
+    #     'PASSWORD': os.getenv("DB_PASWORD_DOKECR"),
+    #     'HOST': os.getenv("DB_HOST_DOCKER"),
+    #     'PORT': os.getenv("DB_PORT_DOKER"),
+    #     'CONN_MAX_AGE': 600,
+    #     'OPTIONS': {
+    #         'connect_timeout': 5,
+    #     },
+    # }
 }
 
 
@@ -121,3 +165,9 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = 'login_user'
+
+STRIPE_SECRET_KEY = os.getenv('STRIPE_SECRET_KEY')
+STRIPE_PUBLISHABLE_KEY = os.getenv('STRIPE_PUBLISHABLE_KEY')
+stripe.api_key = STRIPE_SECRET_KEY
