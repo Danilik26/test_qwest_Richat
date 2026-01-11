@@ -5,24 +5,22 @@ services:
       - postgres_data:/var/lib/postgresql/data/
     env_file:
       - .env
+    restart: always
     environment:
       - POSTGRES_DB=${DB_NAME_POSTGRES}
       - POSTGRES_USER=${DB_USER_NAME_DOKER}
       - POSTGRES_PASSWORD=${DB_PASWORD_DOKECR}
   web:
-    build: .
-    command: 
+    command: >
       sh -c "python manage.py migrate &&
-            python manage.py runserver 0.0.0.0:8000"
-    volumes:
-      - .:/app
-    environment:
-      - PYTHONUNBUFFERED=1
+            python -m gunicorn test_project_Richat.wsgi:application --bind 0.0.0.0:8000" 
+    image: cr.yandex/crp3llgid71g613tg047/django_app
     ports:
-      - "8000:8000"
+      - "80:8000"
     env_file:
       - .env
     depends_on:
       - db
+    restart: always
 volumes:
   postgres_data:
