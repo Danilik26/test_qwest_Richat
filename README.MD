@@ -22,4 +22,7 @@ but this was not done in order to avoid writing unnecessary code to check the us
 Regarding the admin, I don't really know what could be added or customized there. The only thing I could do is add inline fields for the order and discount models with taxes
 but this would violate the test task since it required both models to store the IDs of the related models.
 
+
+In fact, the code was written in 2 days, from January 8th to January 10th, but unfortunately, attempts to release it via the Yandex Cloud Container Registry took too much time.
 I'll finish here, I hope I've met your requirements.
+(When writing the project, I used gemini, but not as a code generator, but as a helper for remembering how to use stripe; I haven't used it for a long time due to other tasks)
